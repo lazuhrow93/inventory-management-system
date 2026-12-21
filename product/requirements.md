@@ -47,6 +47,8 @@ Each requirement has an ID so you can track it in tickets and tests. Priority: *
   - Details the versions share (name, description, category, supplier, price) are entered once.
   - Reports can show the product's total or each version separately.
 - **FR-1.4 (S)** Barcode/UPC per item; generate and print barcode labels.
+  - A UPC (Universal Product Code) is the standard 12-digit barcode printed on most retail packaging; manufacturers register it, so the same product has the same UPC in every store.
+  - Items that already have a UPC can be scanned as-is; items without one (your own products, loose parts) get a barcode label printed by the system.
 - **FR-1.5 (S)** Bulk import and export items via CSV with row-level error report.
 - **FR-1.6 (C)** Unit conversions (e.g. buy by case of 12, sell by each).
 
