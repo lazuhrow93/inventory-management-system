@@ -11,7 +11,6 @@
 - [Connections to other tools](#connections-to-other-tools)
 - [Roadmap and acceptance](#roadmap-and-acceptance)
   - [MVP acceptance criteria](#mvp-acceptance-criteria)
-  - [Open questions](#open-questions)
 
 ## Overview
 
@@ -21,7 +20,7 @@ The system tracks every stock item's quantity, location and value in real time, 
 
 **Out of scope (v1):** accounting ledger, payroll, manufacturing/bill of materials, shipping label purchasing, customer-facing storefront.
 
-**Assumptions:** one company, 1–10 locations (warehouses or stores), up to 50,000 products, up to 50 concurrent users, works on computers and phones, single currency.
+**Built for:** one company, 1–10 locations (warehouses or stores), up to 50,000 products, up to 50 concurrent users, works on computers and phones, single currency.
 
 ### Users and roles
 
@@ -167,11 +166,3 @@ Build the MVP (all **M** items) first; it is usable on its own for a single busi
 - [ ] An item at or below its reorder point appears on the low-stock dashboard within 1 minute.
 - [ ] Warehouse staff cannot see cost or valuation fields anywhere in the system.
 - [ ] The inventory value report total matches the value of every item's stock added together.
-
-### Open questions
-
-- What does the business sell (retail goods, parts, food, medical)? This decides whether lots, expiry and serials move into the MVP.
-- How many locations, products and users at launch, and in 3 years?
-- Is the system internal only, or does it need to sync with an existing store or accounting tool on day one?
-- Is offline use needed in warehouses with poor signal?
-- How should inventory be valued: at average purchase cost, or oldest stock sold first? Check with your accountant.
