@@ -1,4 +1,4 @@
-﻿namespace InventoryManagement.Infrastructure;
+﻿namespace InventoryManagement.Domain;
 
 public class User
 {
