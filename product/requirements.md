@@ -41,7 +41,11 @@ Each requirement has an ID so you can track it in tickets and tests. Priority: *
 
 - **FR-1.1 (M)** Create, edit, archive items with SKU (unique), name, description, category, unit of measure, cost, sale price, and photo.
 - **FR-1.2 (M)** Search and filter items by SKU, name, barcode, category and supplier; results in under 1 second.
-- **FR-1.3 (S)** Products that come in versions, such as sizes or colors, are set up once, and each version is tracked as its own item. Example: a "Classic Tee" in S, M and L and in black and white is one product with 6 versions. Each version has its own code, barcode, stock count and reorder level, so the system knows you're out of Medium Black even with 40 tees in stock. Details the versions share (name, description, category, supplier, price) are entered once, and reports can show the product's total or each version.
+- **FR-1.3 (S)** Products that come in versions, such as sizes or colors.
+  - Example: a "Classic Tee" in S, M and L and in black and white is one product with 6 versions.
+  - Each version has its own code, barcode, stock count and reorder level, so the system knows you're out of Medium Black even with 40 tees in stock.
+  - Details the versions share (name, description, category, supplier, price) are entered once.
+  - Reports can show the product's total or each version separately.
 - **FR-1.4 (S)** Barcode/UPC per item; generate and print barcode labels.
 - **FR-1.5 (S)** Bulk import and export items via CSV with row-level error report.
 - **FR-1.6 (C)** Unit conversions (e.g. buy by case of 12, sell by each).
