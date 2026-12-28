@@ -1,0 +1,74 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentSlug = ViewContext.RouteData.Values["slug"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Inventory</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+    <nav class="navbar navbar-dark bg-dark d-lg-none">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-controller="Items" asp-action="Index">Inventory</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+    <div class="app">
+        <aside id="sidebar" class="sidebar offcanvas-lg offcanvas-start text-bg-dark" tabindex="-1" aria-label="Main navigation">
+            <div class="offcanvas-header d-lg-none">
+                <span class="offcanvas-title fw-semibold">Inventory</span>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body flex-column">
+                <a class="brand d-none d-lg-block" asp-controller="Items" asp-action="Index">Inventory</a>
+                @foreach (var group in Navigation.Sections)
+                {
+                    <div class="nav-heading">@group.Heading</div>
+                    <ul class="nav flex-column mb-2">
+                        @foreach (var link in group.Links)
+                        {
+                            if (link.Slug is null)
+                            {
+                                var active = currentController == "Items";
+                                <li class="nav-item">
+                                    <a class="nav-link @(active ? "active" : "")" aria-current="@(active ? "page" : null)" asp-controller="Items" asp-action="Index">@link.Title</a>
+                                </li>
+                            }
+                            else
+                            {
+                                var active = currentSlug == link.Slug;
+                                <li class="nav-item">
+                                    <a class="nav-link @(active ? "active" : "")" aria-current="@(active ? "page" : null)" asp-controller="Home" asp-action="NotReady" asp-route-slug="@link.Slug">
+                                        @link.Title <span class="badge soon">Soon</span>
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                }
+            </div>
+        </aside>
+        <main id="main" class="content" role="main">
+            @if (TempData["Message"] is string message)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="status">
+                    @message
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

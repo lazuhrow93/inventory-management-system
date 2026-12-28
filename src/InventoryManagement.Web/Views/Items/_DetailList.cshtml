@@ -1,0 +1,19 @@
+@model ItemViewModel
+<dl class="row detail-list mb-0">
+    <dt class="col-sm-4">SKU</dt>
+    <dd class="col-sm-8"><code>@Model.Sku</code></dd>
+    <dt class="col-sm-4">Category</dt>
+    <dd class="col-sm-8">@(Model.Category ?? "—")</dd>
+    <dt class="col-sm-4">Quantity</dt>
+    <dd class="col-sm-8">@Model.Quantity @Model.Unit</dd>
+    <dt class="col-sm-4">Cost</dt>
+    <dd class="col-sm-8">@Model.Cost.ToString("C")</dd>
+    <dt class="col-sm-4">Retail price</dt>
+    <dd class="col-sm-8">@Model.RetailPrice.ToString("C")</dd>
+    <dt class="col-sm-4">Barcode</dt>
+    <dd class="col-sm-8">@(Model.Barcode ?? "—")</dd>
+    <dt class="col-sm-4">Supplier ID</dt>
+    <dd class="col-sm-8">@Model.SupplierId</dd>
+    <dt class="col-sm-4">Status</dt>
+    <dd class="col-sm-8">@(Model.IsArchived ? "Retired" : "Active")</dd>
+</dl>

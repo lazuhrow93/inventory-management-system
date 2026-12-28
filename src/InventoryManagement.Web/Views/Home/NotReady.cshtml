@@ -1,0 +1,15 @@
+@model NavLink
+@{
+    ViewData["Title"] = Model.Title;
+}
+<div class="not-ready card">
+    <div class="card-body p-5">
+        <h1 class="h3 mb-3">@Model.Title isn't ready yet</h1>
+        <p class="text-secondary mb-1">This part of the system is still being built.</p>
+        @if (Model.Requirement is not null)
+        {
+            <p class="small text-secondary">Planned from requirement @Model.Requirement.</p>
+        }
+        <a class="btn btn-primary mt-3" asp-controller="Items" asp-action="Index">Go to inventory items</a>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+@model ItemViewModel
+@if (string.IsNullOrWhiteSpace(Model.Photo))
+{
+    <span class="item-thumb placeholder-thumb" aria-hidden="true">@(Model.Name?.FirstOrDefault())</span>
+}
+else
+{
+    <img class="item-thumb" src="@Model.Photo" alt="" />
+}
