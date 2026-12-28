@@ -1,4 +1,5 @@
 using InventoryManagement.Api;
+using InventoryManagement.Domain;
 using InventoryManagement.Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -33,7 +34,8 @@ var requireAuthPolicy = new AuthorizationPolicyBuilder()
     .RequireAuthenticatedUser()
     .Build();
 builder.Services.AddAuthorizationBuilder()
-    .SetFallbackPolicy(requireAuthPolicy);
+    .SetFallbackPolicy(requireAuthPolicy)
+    .AddPolicy("ManageItems", p => p.RequireRole(nameof(Role.Admin), nameof(Role.InventoryManager)));
 
 builder.Services.AddControllers();
 

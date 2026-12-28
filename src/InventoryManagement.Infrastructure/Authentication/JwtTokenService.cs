@@ -21,7 +21,8 @@ public class JwtTokenService(IConfiguration configuration) : ITokenService
             Subject = new ClaimsIdentity(
             [
                 new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-                new Claim(JwtRegisteredClaimNames.UniqueName, user.Username)
+                new Claim(JwtRegisteredClaimNames.UniqueName, user.Username),
+                new Claim(ClaimTypes.Role, user.Role.ToString())
             ]),
             Issuer = configuration["Jwt:Issuer"],
             Audience = configuration["Jwt:Audience"],

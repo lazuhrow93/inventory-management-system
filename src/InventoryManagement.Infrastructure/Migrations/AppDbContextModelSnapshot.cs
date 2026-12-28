@@ -100,6 +100,13 @@ namespace InventoryManagement.Infrastructure.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
+                        .HasDefaultValue("Viewer");
+
                     b.Property<string>("Username")
                         .IsRequired()
                         .HasMaxLength(50)

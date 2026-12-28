@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using InventoryManagement.Application.EntityStores;
 using InventoryManagement.Domain.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace InventoryManagement.Api.Controllers;
@@ -23,6 +24,7 @@ public record CreateItemRequest(
 public class ItemsController(IItemEntityStore itemStore) : ControllerBase
 {
     [HttpPost]
+    [Authorize(Policy = "ManageItems")]
     public async Task<ActionResult<Item>> Create(CreateItemRequest request, CancellationToken cancellationToken)
     {
         var item = new Item
